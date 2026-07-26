@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artista | Art Gallery</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+       
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #2a2a2a;
+            background-color: #121212;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+       
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://unsplash.com') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .intro-section {
+            padding: 80px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .intro-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            border-left: 4px solid #ffffff;
+            padding-left: 15px;
+        }
+
+        .intro-text p {
+            color: #b3b3b3;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ffffff;
+            color: #121212;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background-color: #cccccc;
+        }
+
+        
+        .preview-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        
+        .info-bar {
+            background-color: #1a1a1a;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .info-item h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .info-item p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: #666666;
+            border-top: 1px solid #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Artista</div>
+        <nav>
+            <a href="exhibiton.html">Exhibitions</a>
+            <a href="artist.html">Artists</a>
+            <a href="index.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1 style="font-family:Montserrat;">Where Vision Meets Canvas</h1>
+            <p style="font-family:Montserrat;">Experience contemporary masterpieces from breaking and established global voices.</p>
+        </div>
+    </section>
+
+   
+    <section class="intro-section">
+        <div class="intro-grid">
+            <div class="intro-text">
+                <h2 style="font-family:Montserrat;">About The Gallery</h2>
+                <p style="font-family:Montserrat;">Founded with a commitment to pushing the envelope of artistic expression, Artista has spent over a decade curating thought-provoking contemporary art. We bridge the gap between historic artistic roots and digital-era perspectives.</p>
+                <p style="font-family:Montserrat;">Our monthly physical installations run alongside open interactive panels, giving patrons a deep look into the minds of today's premier creators.</p>
+                
+                <!-- Updated code: Changes # placeholder to link directly to login.html -->
+                <button onclick="location.href='sign.html'" class="cta-btn">View Login</button>
+
+            </div>
+            <div class="intro-visual">
+                <img class="preview-image" src="1.png" alt="Contemporary art display in a well-lit gallery room">
+            </div>
+        </div>
+    </section>
+
+   
+    <div class="info-bar">
+        <div class="info-item">
+            <h3 style="font-family:Montserrat;">Gallery Hours</h3>
+            <p style="font-family:Montserrat;">Tue - Sun: 10:00 AM - 7:00 PM</p>
+        </div>
+        <div class="info-item">
+            <h3 style="font-family:Montserrat;">Location</h3>
+            <p style="font-family:Montserrat;">452 Fine Arts Blvd, New York, NY</p>
+        </div>
+        <div class="info-item">
+            <h3 style="font-family:Montserrat;">Admission</h3>
+            <p style="font-family:Montserrat;">Free to the public</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Artista Gallery. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

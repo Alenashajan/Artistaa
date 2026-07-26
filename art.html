@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artista | Art Gallery</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-color: #b1b0a8;
+            --text-color: #201d1df0;
+            --accent-color: #f9f9f8;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(247, 239, 239, 0.97);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+       
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem 3rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            color: #fef9f9;
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem 6rem 4rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        
+        .art-card {
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        .art-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background-color: #141313;
+        }
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .art-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        
+        .art-info {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+        .art-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .art-artist {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+        .art-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color:#121111;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 1000;
+        }
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85%;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            transform: scale(0.95);
+            transition: transform 0.4s ease;
+        }
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: #0e0c0c;
+            font-size: 2.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header { padding: 1.5rem; flex-direction: column; gap: 1rem; }
+            nav a { margin: 0 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .gallery-container { padding: 1rem 1.5rem; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .image-wrapper { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header>
+        <div class="logo">Canvas Room</div>
+        <nav>
+            <a href="exhibiton.html">Exhibitions</a>
+            <a href="artist.html">Artists</a>
+            <a href="index.html">About</a>
+        </nav>
+    </header>
+
+    
+    <section class="hero">
+        <h1>Summer Exhibition Portfolio</h1>
+        <p>Explore curated contemporary installations, digital paintings, and masterwork studies from upcoming global independent artists.</p>
+    </section>
+
+    
+    <main class="gallery-container">
+        <div class="gallery-grid">
+            
+            
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="5.png" alt="Abstract Echoes painting">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Abstract Echoes</h2>
+                    <p class="art-artist">By Elena Rostova</p>
+                    <div class="art-meta">
+                        <span>Oil on Canvas</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="6.png" alt="Serenade of Silence sculpture">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Serenade of Silence</h2>
+                    <p class="art-artist">By Marcus Vance</p>
+                    <div class="art-meta">
+                        <span>Mixed Media</span>
+                        <span>2025</span>
+                    </div>
+                </div>
+            </article>
+
+           
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="7.png" alt="Urban Solitude photograph">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Urban Solitude</h2>
+                    <p class="art-artist">By Jin-Woo Park</p>
+                    <div class="art-meta">
+                        <span>Digital Capture</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+            </article>
+
+           
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="8.png" alt="Chasing Horizons artwork">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Chasing Horizons</h2>
+                    <p class="art-artist">By Clara Dupont</p>
+                    <div class="art-meta">
+                        <span>Acrylic Paint</span>
+                        <span>2024</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Art Piece 5 -->
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="9.png" alt="Metamorphosis structure">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Metamorphosis</h2>
+                    <p class="art-artist">By David Ndlovu</p>
+                    <div class="art-meta">
+                        <span>Sculpture Study</span>
+                        <span>2025</span>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="art-card" onclick="openLightbox('https://picsum.photos')">
+                <div class="image-wrapper">
+                    <img src="10.png" alt="Whispers in the Dark canvas">
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">Whispers in the Dark</h2>

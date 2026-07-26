@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artista | Patron Login</title>
+    <style>
+        /* Base Reset & Core Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Simplified Header for Login Focus */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #2a2a2a;
+            background-color: #121212;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        /* Centered Login Card Container */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .login-card h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .login-card p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #121212;
+            border: 1px solid #333333;
+            color: #ffffff;
+            font-size: 0.95rem;
+            border-radius: 2px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        /* Extra Utilities Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #a0a0a0;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            cursor: pointer;
+            accent-color: #ffffff;
+        }
+
+        .forgot-pass {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-pass:hover {
+            color: #ffffff;
+        }
+
+        /* Action Buttons */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ffffff;
+            color: #121212;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #cccccc;
+        }
+
+        /* Registration Prompt */
+        .register-prompt {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #a0a0a0;
+        }
+
+        .register-prompt a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .register-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer styling layout match */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: #666666;
+            border-top: 1px solid #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <header>
+        <div class="logo" style="font-family: Montserrat;">Artista</div>
+        <i class="back-link" style="font-family: Montserrat;">&larr; Back to Gallery</i>
+        <a href="index.html" class="back-link" style="font-family: Montserrat;">&larr; Back to Gallery</a>
+    </header>
+
+   
+    <div class="login-container">
+        <div class="login-card">
+            <h2 style="font-family: Montserrat;">Patron Portal</h2>
+            <p style="font-family: Montserrat;">Access curated global exhibition collections.</p>
+            
+            <form action="art.html" method="POST">
+                <div class="form-group">
+                    <label for="email" style="font-family: Montserrat;">Email Address</label>
+                    <input type="email" id="email" required autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" style="font-family: Montserrat;">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me" style="font-family: Montserrat;">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-pass" style="font-family: Montserrat;">Forgot Password?</a>
+                </div>
+                
+                <button  type="submit" class="submit-btn" style="font-family: Montserrat;">Sign In</button>
+            </form>
+            
+            <div class="register-prompt" style="font-family: Montserrat;">
+                New collector? <a href="signup.html">Create an account</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Artista Gallery. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

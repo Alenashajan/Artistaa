@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artista | Create Patron Account</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #2a2a2a;
+            background-color: #121212;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .signup-card h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .signup-card p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #121212;
+            border: 1px solid #333333;
+            color: #ffffff;
+            font-size: 0.95rem;
+            border-radius: 2px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+       
+        .terms-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            color: #a0a0a0;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+
+        .terms-option input {
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: #ffffff;
+        }
+
+        .terms-option a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .terms-option a:hover {
+            text-decoration: underline;
+        }
+
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ffffff;
+            color: #121212;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #cccccc;
+        }
+
+        
+        .login-prompt {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #a0a0a0;
+        }
+
+        .login-prompt a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+
+       
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: #666666;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .signup-card {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header>
+        <div class="logo" style="font-family: Montserrat;">Artista</div>
+        <a href="index.html" class="back-link" style="font-family: Montserrat;">&larr; Back to Gallery</a>
+    </header>
+
+    
+    <div class="signup-container">
+        <div class="signup-card">
+            <h2 style="font-family: Montserrat;">Join Artista</h2>
+            <p style="font-family: Montserrat;">Create an account to save artworks and access preview private-viewing access.</p>
+            
+            <form action="art.html" method="POST" id="signupForm">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" style="font-family: Montserrat;">First Name</label>
+                        <input type="text" id="firstName" required autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" style="font-family: Montserrat;">Last Name</label>
+                        <input type="text" id="lastName" required autocomplete="family-name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" style="font-family: Montserrat;">Email Address</label>
+                    <input type="email" id="email" required autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" style="font-family: Montserrat;">Password</label>
+                    <input type="password" id="password" required minlength="8" placeholder="Min. 8 characters">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" style="font-family: Montserrat;">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                
+                <label class="terms-option" style="font-family: Montserrat;">
+                    <input type="checkbox" required> 
+                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+                </label>
+                
+                <button type="submit" class="submit-btn" style="font-family: Montserrat;">Create Account</button>
+            </form>
+            
+            <div class="login-prompt" style="font-family: Montserrat;">
+                Already a patron? <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Artista Gallery. All rights reserved.</p>
+    </footer>
+
+    
+    <script>
+        const form = document.getElementById('signupForm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        form.addEventListener('submit', function(event) {
+            if (password.value !== confirmPassword.value) {
+                event.preventDefault(); // Stop submission pipeline
+                alert("Passwords do not match. Please verify fields again.");
+            }
+        });
+    </script>
+
+</body>
+</html>
